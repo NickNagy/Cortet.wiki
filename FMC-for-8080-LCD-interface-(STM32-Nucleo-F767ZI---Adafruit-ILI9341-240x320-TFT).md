@@ -58,6 +58,18 @@ There are timing constraints for writing data to the IC -- there is a limit to h
 
 ## The FMC (flexible memory controller) interface
 
-The STM32 FMC, in its most general sense, is an interface/controller for fast and easy writing to and reading from external memories. It can support 
+The STM32 FMC, in its most general sense, is an interface/controller for fast and easy writing to and reading from external memories. It can be configured to control synchronous or asynchronous NOR Flash, SRAM, NAND and SDRAM memories, and has multiple banks for theoretically controlling multiple external memories (though on a Nucleo board you'll be limited by your I/O pins).
 
 **Note:** the FMC is a newer, upgraded version of the FSMC (flexible static memory controller) controller. For our purposes, FMC and FSMC are interchangeable.
+
+### The easy part: how to make FMC send commands and data
+
+Once the FMC is properly configured (which will be covered the next few sections), the difference between writing commands to the LCD vs writing data is as simple as writing to two different addresses in memory.
+
+LCD uses the NOR/PSRAM configuration (and memory banks). For sub-bank 1, this begins at address 0x60000000 in the controller's memory. As mentioned, from the LCD's end, the difference between a command and data is dictated by the RS signal. Something you will have to configure is which I/O pin the RS signal is output on.
+
+
+
+## Configuring the FMC in STM32CubeMX
+
+**WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
