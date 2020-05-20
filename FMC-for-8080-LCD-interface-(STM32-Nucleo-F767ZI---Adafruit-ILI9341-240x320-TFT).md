@@ -2,6 +2,14 @@ Setting up my STM32 board's FMC interface gave me quite a bit of trouble, and in
 
 **Note:** for now, I will only be addressing how to write to the LCD (ie, how to display images). I will be ignoring how to read from the LCD (ie, how to use the touch-screen).
 
+## Two faster tutorials (if all goes smoothly, that is)
+
+If you aren't terribly concerned with the nuances of the 8080 interface or the FMC and want some quick and dirty how-to's, I strongly recommend these two sources:
+* [(Video) Setting up ILI9341 with FSMC for the STM32F4 Discovery Board](https://youtu.be/NUErX4dx2Tw)
+* [(GitHub Page) Introduction to FSMC timings and addresses for LCD ](https://github.com/hampussandberg/HexConnect/wiki/LCD-ER_TFTM070_5)
+
+Both are concise and easy to follow for the most part, and I reference both of them here as I myself followed them for my own setup initially. If you're lucky they will help you set up your interface in and have it running about 20 minutes. However, if your experience is like mine, you might end up with a buggy screen and will have to dig a bit deeper to understand what is happening and how to fix it.
+
 ## The TFT, and the 8080 interface
 
 ### The TFT
