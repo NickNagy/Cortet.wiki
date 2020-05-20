@@ -1,6 +1,10 @@
 Setting up my STM32 board's FMC interface gave me quite a bit of trouble, and in my search for support on proper setup it became apparent that the interface is not widely understood, nor is it perfectly documented. Hopefully, this page will serve as a cohesive tutorial for setting up FMC for an 8080 LCD interface, using information I gathered from a wide array of sources.
 
+**Note:** for now, I will only be addressing how to write to the LCD (ie, how to display images). I will be ignoring how to read from the LCD (ie, how to use the touch-screen).
+
 ## The TFT, and the 8080 interface
+
+### The TFT
 
 The exact TFT shield I own is the [Elegoo 2.8" TFT Touchscreen](https://www.elegoo.com/product/elegoo-uno-r3-2-8-inches-tft-touch-screen/), designed for use with Arduino Uno and ATMega boards. The Elegoo distribution page is not terribly well-documented, but [this page](http://www.lcdwiki.com/2.8inch_Arduino_Display) gives some more detail, in particular that the driver IC is the ILI9341 (datasheet [here](https://cdn-shop.adafruit.com/datasheets/ILI9341.pdf)). **Note:** this is the same IC used in the Adafruit 2.8" TFT shield, if that is your device.
 
@@ -12,10 +16,36 @@ _Shield as pictured from LCDWiki_
 
 _Adafruit version_
 
-
+### The pins
 
 The shield has 8 data pins **[D7:D0]**, a chip select pin **CS**, a register select pin **RS**, a read pin **RD**, a write pin **WR**, and a reset pin **RST**. For our purposes, these are the only pins we're concerned with (not including the voltage and GND pins). **Note:** CS, RS, WR, RD, and RST are all active-low, i.e. their OFF state is at positive voltage and to trigger the signals means to pull them to GND.
+
+### Writing commands and writing data
 
 The way the LCD works is that it reads 8b commands and 8b data from the host board. The "commands" are actually registers, or addresses, and the proceeding data written from the host is interpreted depending on the register. I won't be going into much detail here about how to use the individual ILI9341 registers. The important thing to note is that there are no address lines on the shield, only data lines.
 
 Addresses and data are both set on the data pins **[D7:D0]**. How does the LCD know what is a command vs what is data? That is what the register select **RS** pin is for. When RS is ON, whatever is written to [D7:D0] gets interpreted as a command/address. Inversely, when RS is OFF or pulled low, [D7:D0] gets interpreted as data.
+
+**Let's look at an example**: treating the LCD as rows and columns of pixels (which it is), to change a pixel or region of pixels will require you to set the appropriate range of columns and rows in COLUMN_ADDRESS_SET (@ 0x2A) and PAGE_ADDRESS_SET (0x2B) registers. The COLUMN_ADDRESS_SET register takes a 16b value SC[15:0] (start column) and 16b value EC[15:0] (end column), each split up into two 8b writes. So to set the column address space, this is what your program would need to do:
+
+1. keeping RS high, write 0x2A (0b00101010) to [D7:D0]. This is the command.
+2. set RS low (register select ON, corresponds to data) and write SC[15:8] to [D7:D0].
+3. set RS low, and write SC[7:0] to [D7:D0].
+4. set RS low, and write EC[15:8] to [D7:D0].
+5. set RS low, and write EC[7:0] to [D7:D0].
+
+### Valid data (CS, WR, RD, etc)
+
+The above example we looked at does not address how and when the values across [D7:D0] are considered as valid. As mentioned, WR and CS are active-low -- data is actually sampled at the rising edge of WR (when WR goes from LOW state to HIGH state). CS needs to be set and remain LOW, RD needs to remain HIGH, and RS needs to be set and remain in its appropriate state, all for the duration of the WR half-cycle.
+
+(TODO: images)
+
+There are timing constraints for writing data to the IC -- there is a limit to how quickly we can access registers or write a next set of data. This will be addressed later, when configuring the FMC. For now, here is the complete list of Min/Max timings for 8080, as detailed in the ILI9341 datasheet
+
+(TODO: image)
+
+## The FMC (flexible memory controller) interface
+
+The STM32 FMC, in its most general sense, is an interface/controller for fast and easy writing to and reading from external memories. It can support 
+
+**Note:** the FMC is a newer, upgraded version of the FSMC (flexible static memory controller) controller. For our purposes, FMC and FSMC are interchangeable.
