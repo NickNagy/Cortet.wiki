@@ -10,6 +10,10 @@ If you aren't terribly concerned with the nuances of the 8080 interface or the F
 
 Both are concise and easy to follow for the most part, and I reference both of them here as I myself followed them for my own setup initially. If you're lucky they will help you set up your interface in and have it running about 20 minutes. However, if your experience is like mine, you might end up with a buggy screen and will have to dig a bit deeper to understand what is happening and how to fix it.
 
+Because my tutorial is based off of the above links, there are a lot of parallels in the set-up stages. My personal suggestion:
+1. Watch the video.
+2. If you run into troubles, return here and check out the sections on timing, warnings, and possible bugs & solutions.
+
 ## The TFT, and the 8080 interface
 
 ### The TFT
