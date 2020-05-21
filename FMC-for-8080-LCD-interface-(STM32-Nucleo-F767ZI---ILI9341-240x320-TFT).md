@@ -34,15 +34,9 @@ Because my tutorial is based off of the above links, there are a lot of parallel
 
 ### The TFT
 
-The exact TFT shield I own is the [Elegoo 2.8" TFT Touchscreen](https://www.elegoo.com/product/elegoo-uno-r3-2-8-inches-tft-touch-screen/), designed for use with Arduino Uno and ATMega boards. The Elegoo distribution page is not terribly well-documented, but [this page](http://www.lcdwiki.com/2.8inch_Arduino_Display) gives some more detail, in particular that the driver IC is the ILI9341 (datasheet [here](https://cdn-shop.adafruit.com/datasheets/ILI9341.pdf)). **Note:** this is the same IC used in the Adafruit 2.8" TFT shield, if that is your device.
+The exact TFT shield I own is the [Elegoo 2.8" TFT Touchscreen](https://www.elegoo.com/product/elegoo-uno-r3-2-8-inches-tft-touch-screen/), designed for use with Arduino Uno and ATMega boards. The Elegoo distribution page is not terribly well-documented, but [this page](http://www.lcdwiki.com/2.8inch_Arduino_Display) gives some more detail, in particular that the driver IC is the ILI9341 (datasheet [here](https://cdn-shop.adafruit.com/datasheets/ILI9341.pdf)).
 
 ![Shield as pictured from LCDWiki](http://www.lcdwiki.com/images/e/e8/MAR2808-037.jpg)
-
-_Shield as pictured from LCDWiki_
-
-![Adafruit version](https://cdn-shop.adafruit.com/1200x900/1651-04.jpg)
-
-_Adafruit version_
 
 ### The pins
 
