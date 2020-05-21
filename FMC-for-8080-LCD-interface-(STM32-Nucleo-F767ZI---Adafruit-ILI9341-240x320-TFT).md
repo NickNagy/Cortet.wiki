@@ -1,5 +1,17 @@
 # Table of Contents
 
+* Introduction
+    * Two faster tutorials (if all goes smoothly, that is)
+    * The TFT, and the 8080 interface
+        * The TFT
+        * The pins
+        * Writing commands and writing data
+        * Valid data (CS, WR, RD, etc)
+    * The FMC (flexible memory controller) interface
+        * The easy part: how to make FMC send commands and data
+* Tutorial
+    * Configuring the FMC in STM32CubeMX
+
 # Introduction
 
 Setting up my STM32 board's FMC interface gave me quite a bit of trouble, and in my search for support on proper setup it became apparent that the interface is not widely understood, nor is it perfectly documented. Hopefully, this page will serve as a cohesive tutorial for setting up FMC for an 8080 LCD interface, using information I gathered from a wide array of sources.
