@@ -1,7 +1,7 @@
 # Table of Contents
 
 * Introduction
-    * Two faster tutorials (if all goes smoothly, that is)
+    * [Two faster tutorials (if all goes smoothly, that is)](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#two-faster-tutorials-if-all-goes-smoothly-that-is)
     * The TFT, and the 8080 interface
         * The TFT
         * The pins
