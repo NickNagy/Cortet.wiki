@@ -66,9 +66,18 @@ The STM32 FMC, in its most general sense, is an interface/controller for fast an
 
 Once the FMC is properly configured (which will be covered the next few sections), the difference between writing commands to the LCD vs writing data is as simple as writing to two different addresses in memory.
 
-LCD uses the NOR/PSRAM configuration (and memory banks). For sub-bank 1, this begins at address 0x60000000 in the controller's memory. As mentioned, from the LCD's end, the difference between a command and data is dictated by the RS signal. Something you will have to configure is which I/O pin the RS signal is output on.
+LCD uses the NOR/PSRAM configuration (and memory banks). For sub-bank 1, this begins at address 0x60000000 in the controller's memory. As mentioned, from the LCD's end, the difference between a command and data is dictated by the RS signal. 
 
+Something you will have to configure is which I/O pin the RS signal is output on. You have to choose a pin Ax, where x is an integer between 0 and 24. The address in memory where you write data to will correspond to (0x60000000 + (0b1 << x)). 
 
+I use A18, so my setup is:
+
+**0x60000000 - for commands **
+**0x60040000 - for data**
+
+**Note:** the above holds for 8b interfaces. For 16b,([D15:D0]), the computation for the data address becomes (0x60000000 + (0b1 << (x+1))). So for the same A18, the data address would become 0x60080000.
+
+**WARNING:** despite being conceptually straightforward, this _can _ be a potential source of problem if your display ends up not working as expected. You'll note that in my _actual_ code I use addresses 0xC0000000 and 0xC0040000 for commands and data respectfully. I will explain this in the final section.
 
 ## Configuring the FMC in STM32CubeMX
 
