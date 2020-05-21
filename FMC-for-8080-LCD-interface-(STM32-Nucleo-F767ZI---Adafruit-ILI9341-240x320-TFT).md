@@ -72,7 +72,8 @@ Something you will have to configure is which I/O pin the RS signal is output on
 
 I use A18, so my setup is:
 
-**0x60000000 - for commands **
+**0x60000000 - for commands**
+
 **0x60040000 - for data**
 
 **Note:** the above holds for 8b interfaces. For 16b,([D15:D0]), the computation for the data address becomes (0x60000000 + (0b1 << (x+1))). So for the same A18, the data address would become 0x60080000.
