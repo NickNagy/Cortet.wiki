@@ -78,7 +78,7 @@ I use A18, so my setup is:
 
 **Note:** the above holds for 8b interfaces. For 16b,([D15:D0]), the computation for the data address becomes (0x60000000 + (0b1 << (x+1))). So for the same A18, the data address would become 0x60080000.
 
-**WARNING:** despite being conceptually straightforward, this _can _ be a potential source of problem if your display ends up not working as expected. You'll note that in my _actual_ code I use addresses 0xC0000000 and 0xC0040000 for commands and data respectfully. I will explain this in the final section.
+**WARNING:** despite being conceptually straightforward, this _can_ be a potential source of problem if your display ends up not working as expected. You'll note that in my _actual_ code I use addresses 0xC0000000 and 0xC0040000 for commands and data respectfully. I will explain this in the final section.
 
 ## Configuring the FMC in STM32CubeMX
 
