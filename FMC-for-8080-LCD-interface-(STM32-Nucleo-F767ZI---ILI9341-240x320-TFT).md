@@ -103,3 +103,23 @@ I use A18, so my setup is:
 **WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
 
 # Debugging
+
+## Use a logic analyzer
+
+If you don't have a logic analyzer you are not going to get very far. It is difficult to pin-point the source of your problem if you can't see what's happening along each wire.
+
+Personally, I use the [LA2016 logic analyzer](https://www.seeedstudio.com/LA2016-Logic-Analyzer-p-2218.html), which is a pretty decent analyzer for less than $100. Unfortunately, it only reaches up to 200MHz sample rate (so it can't probe a system at 168MHz without risk of aliasing), and some of the channels have even lower sampling thresholds. Therefore, while debugging, I had to drop my SYSCLK / HCLK to 24MHz to probe WR, CS, RS and D0 all simultaneously.
+
+## Output SYSCLK on MCO2
+
+Though not a necessity, it will help to verify that your clock is running as expected, and that your FMC signals are timed correctly with respect to it.
+
+For the F767ZI _processor_ there are two MCOx pins that clocks can be output on, but for he Nucleo board itself the only one accessible from the GPIO pins is MCO2, hence why I use it instead of MCO1.
+
+HCLK is not one of my options for clock sources I can output on MCO2, but with an AHB prescaler of 1, the HCLK and SYSCLK should be running at the same speeds.
+
+Add the following line to the end of your **MX_GPIO_Init()** function (if you are using it):
+
+`HAL_RCC_MCOConfig(RCC_MCO2, RCC_MCO2SOURCE_SYSCLK, RCC_MCODIV_1);`
+
+This will configure the appropriate GPIO pin with alternate function MCO2 to output the SYSCLK. **TODO**: mention which pin
