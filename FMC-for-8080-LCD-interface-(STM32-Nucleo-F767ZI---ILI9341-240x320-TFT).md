@@ -2,10 +2,10 @@
 
 * Introduction
     * [Two faster tutorials (if all goes smoothly, that is)](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#two-faster-tutorials-if-all-goes-smoothly-that-is)
-    * The TFT, and the 8080 interface
-        * The TFT
-        * The pins
-        * Writing commands and writing data
+    * [The TFT, and the 8080 interface](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-tft-and-the-8080-interface)
+        * [The TFT](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-tft)
+        * [The pins](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-pins)
+        * [Writing commands and writing data](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#writing-commands-and-writing-data)
         * Valid data (CS, WR, RD, etc)
     * The FMC (flexible memory controller) interface
         * The easy part: how to make FMC send commands and data
