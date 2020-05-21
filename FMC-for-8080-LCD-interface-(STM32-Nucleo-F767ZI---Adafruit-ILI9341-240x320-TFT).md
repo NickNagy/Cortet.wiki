@@ -1,3 +1,7 @@
+# Table of Contents
+
+# Introduction
+
 Setting up my STM32 board's FMC interface gave me quite a bit of trouble, and in my search for support on proper setup it became apparent that the interface is not widely understood, nor is it perfectly documented. Hopefully, this page will serve as a cohesive tutorial for setting up FMC for an 8080 LCD interface, using information I gathered from a wide array of sources.
 
 **Note:** for now, I will only be addressing how to write to the LCD (ie, how to display images). I will be ignoring how to read from the LCD (ie, how to use the touch-screen).
@@ -80,6 +84,10 @@ I use A18, so my setup is:
 
 **WARNING:** despite being conceptually straightforward, this _can_ be a potential source of problem if your display ends up not working as expected. You'll note that in my _actual_ code I use addresses 0xC0000000 and 0xC0040000 for commands and data respectfully. I will explain this in the final section.
 
+# Tutorial
+
 ## Configuring the FMC in STM32CubeMX
 
 **WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
+
+# Debugging
