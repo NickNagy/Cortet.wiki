@@ -99,6 +99,12 @@ I use A18, so my setup is:
 
 **WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
 
+## Wiring the Nucleo to the LCD display
+
+## Timing Configuration
+
+## The ILI9341 Library
+
 # Debugging
 
 ## Use a logic analyzer
