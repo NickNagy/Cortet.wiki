@@ -6,11 +6,11 @@
         * [The TFT](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-tft)
         * [The pins](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-pins)
         * [Writing commands and writing data](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#writing-commands-and-writing-data)
-        * Valid data (CS, WR, RD, etc)
-    * The FMC (flexible memory controller) interface
-        * The easy part: how to make FMC send commands and data
+        * [Valid data (CS, WR, RD, etc)](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#valid-data-cs-wr-rd-etc)
+    * [The FMC (flexible memory controller) interface](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-fmc-flexible-memory-controller-interface)
+        * [The easy part: how to make FMC send commands and data](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-easy-part-how-to-make-fmc-send-commands-and-data)
 * Tutorial
-    * Configuring the FMC in STM32CubeMX
+    * [Configuring the FMC in STM32CubeMX](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#configuring-the-fmc-in-stm32cubemx)
 
 # Introduction
 
