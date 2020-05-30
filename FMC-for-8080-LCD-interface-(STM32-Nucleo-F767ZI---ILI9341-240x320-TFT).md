@@ -157,7 +157,21 @@ Next, **TODO: clock configuration picture is wrong!**
 
 ## CubeMX code: style, HAL libraries, and warnings
 
-**WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
+If you are new to STM32, and especially if you are new to CubeMX, the generated code you will see can be disorienting.
+
+CubeMX is designed to be as convenient as possible - to a fault. It is built off of the STM32 HAL (hardware abstraction layer) libraries, which are designed to be easy-to-understand and generalized enough to be compatible with multiple STM32 processors. By using HAL, most of CubeMX's work (translating the user's configurations into a C program) is done for it - if you look at the main.c file that was generated in your project, you'll see just how few lines of code there actually are.
+
+The HAL libraries are great for this purpose, but _beware_. Any STM32 hobbyist knows, and will tell you, **the HAL libraries are notorious for being buggy and error-prone**. The libraries (or at least the relevant files) are automatically included in your project directory when it's created. If anything goes unexpected when you run your FMC program, you'll want to sift through the functions and struct declarations and make sure that they are defined and written appropriately. Some examples are included in the "Debugging" portion of the tutorial.
+
+You've likely also noticed in your "main.c" file some comments like so:
+
+`/* USER CODE BEGIN */
+...
+/* USER CODE END */`
+
+Between these comments are where CubeMX expects the user to add their own code. If at a later time you want to change a configuration in CubeMX, you would need to click "Generate Code" again to refresh the project. The code inside of these USER CODE BEGIN/END spaces would be left un-touched, but everything else would get changed as defined by CubeMX's programming. This can be rather constrictive, especially if you decide you want to make changes to non-user functions - your changes would be over-written the next time you clicked "Generate Code". If you made any personal changes to the HAL libraries, those would also get erased upon refresh.
+
+My personal approach is to generate the code in STM32CubeMX the first time around, so that I have a main.c template ready to go. After that, any time I need to make a configuration change, I do so by editing the code directly. With most of the configuration code already written for me the first time around, finding the lines I need to change is pretty straightforward, and this way I don't risk losing personal code by constantly re-generating the project.
 
 ## Wiring the Nucleo to the LCD display
 
