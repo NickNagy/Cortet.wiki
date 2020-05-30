@@ -16,6 +16,7 @@
         * [Project Manager](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#project-manager)
     * [Wiring the Nucleo to the LCD Display](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#wiring-the-nucleo-to-the-lcd-display)
     * [Timing Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#timing-configuration)
+    * [Running a program in Atollic TrueSTUDIO](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#running-a-program-in-atollic-truestudio)
 * **Debugging**
     * [Use a logic analyzer](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#use-a-logic-analyzer)
     * [Output SYSCLK on MCO2](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#output-sysclk-on-mco2)
@@ -154,6 +155,8 @@ Next, **TODO: clock configuration picture is wrong!**
 
 ![Project manager](https://eqcq7a.sn.files.1drv.com/y4mSazV-D4fRX7cjvb_9J9b9m-4SrOJcJtOg6u9KY60_Z0pVAmc1EWtHKeggXF2igZhq4yeDpX65yMKr0F341p-wEVB1WggjC7X7yFnar1MDtU8LFp4H6P8g5DHOrziLzRhomR5VpbR9iZsfA-WBIRdvcSL9_Y3jS9qvw2KQuhL73xi3tX2Qaj3c3JMG4H7rBU_OeAUD0ygU7oBrbvs_UZTgA?width=1920&height=1028&cropmode=none)
 
+## CubeMX code: style, HAL libraries, and warnings
+
 **WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
 
 ## Wiring the Nucleo to the LCD display
@@ -161,6 +164,28 @@ Next, **TODO: clock configuration picture is wrong!**
 ## Timing Configuration
 
 ## The ILI9341 Library
+
+## Running a program in Atollic TrueSTUDIO
+
+If you're using TrueSTUDIO, you'll note that there are icons for building the program and debugging it, but there is no "Run Program" button like in a lot of other IDEs. The debugger can be configured such that the "Debug" icon acts as a "Run Program".
+
+Open the debugger configuration window by selecting the blue bug icon.
+
+![TrueStudio IDE screen](https://rddthg.sn.files.1drv.com/y4m_fe5rrkzKITCdZSQQEUWHYdLHm-I0kXd-X13Rn8w_kr4JNWWwSck_i5sXL3Ph4TRQuqozcCKKwVDv-p5BkZPQV9kEkHhQJ6j5h-LIaVBIvqMf3-3nzaropjpPU5ckR3nN8RQ4x7rXOFBh8MWgt5kuB0DAfrsvwfYlCyy3gBdjP18_L0nqqnxCWmvbN9zMFD9zZdw6K-_ybeD1cAEkr0lhg?width=1920&height=1031&cropmode=none)
+
+Go to the "Startup Scripts" tab.
+
+![startup scripts tab](https://q9dthg.sn.files.1drv.com/y4mz-yrZDFCi7Dn4U1bTtNoTulfA7nMCqmrMFkYfGzpbBxOBFYW8J8KMPTRmgb9B7a-E64tJKLzk6WPgo2s0cd-p1nm8nMHRoZ6W7jR0ZEEAvFAHMRX7xwREjeO1L8Rigk9RTH1kJ0rypQFYN-jE6ZgwacQtjgwwOOK_7lbH_5OqUgSSk2UdKId-xSW1fK_xeoKD7fXll-iYCFadcGflGyGRA?width=836&height=568&cropmode=none)
+
+By default, the debugger script is initialized to FLASH the board and load the .elf to the processor, then break at main() after the program has started running, then will break again at each subsequent breakpoint the user has set.
+
+To run your program in real-time without any breakpoints, all you have to do is replace the breakpoint code with "quit". This script will FLASH the board, load the program, then quit out of the debugger.
+
+![revised startup script](https://rndthg.sn.files.1drv.com/y4m28yFHaCz99GgbpY5S7Mjqn_HCx3zxpaPXhSgjqAtDFuaMyBRxg1tEgw51Xo0C28qtrJ1XvEa0x0EqCmIb9qVGuk9G5ZhQ9yntlRfawigVwOB7RVcaSYzmCmrddLRZOPoS5pbwmYyf_N7M9QfAMZiDV_XQbQmJiMrVTY64kSAz5MS_IlE0r48E8kxDQDwP1T4ZJVABbK9ubOTgbXKd6PPOQ?width=835&height=570&cropmode=none)
+
+If you want to have these settings saved as a new configuration, rename the configuration (in the "Name" box), then select "Apply".
+
+Then by clicking "Debug" (green bug icon) from then on, after a buffer on the IDE's end, the program will compile and run independently.
 
 # Debugging
 
