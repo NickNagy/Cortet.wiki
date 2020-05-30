@@ -95,11 +95,33 @@ I use A18, so my setup is:
 
 # Tutorial
 
+Open the images in separate tabs to view them at full resolution.
+
 ## Configuring the FMC in STM32CubeMX
+
+Start by selecting a New Project in STM32CubeMX, and finding and selecting your STM32 processor and board. Again, mine is the Nucleo F767ZI.
+
+You will be redirected to a page like this:
 
 ![Initializing FMC interface in CubeMX](https://eacq7a.sn.files.1drv.com/y4mcsDkThWgafMbC4-GMzf018mQ-nD9JQ7ilKe9UuENEpsmVUGk8fxVbf6FPR23Fm2eMJtHuUdm9ewzHU6WWcR_lLV8KAg-1a7lcyKOmlsDKn2-AqUOxMumXmPKfoSFAqHcR4aPNqJjKkOYeotFNsR96O8_iTi-0Fsfc_jQnX_pzbqahRig63wMQ16ELPU3bGoBiXDViNy6M_hCXiJ8fGeCDQ?width=1920&height=1027&cropmode=none)
 
+In the Categories panel (left), open the drop-down menu under "Connectivity" and select "FMC" (**NOTE**: yours may be listed under a different category -- there is a search bar above the panel).
+
+After you select FMC, an "FMC Mode and Configuration" panel will open (center). In the "Mode" section, set the following parameters:
+
+**Chip Select --> NE1**
+
+**Memory type --> LCD Interface**
+
+**LCD Register Select --> A18 (or whichever pin you're choosing to use)**
+
+**Data --> 8 bits**
+
 ![Disabling the FIFO](https://hgcq7a.sn.files.1drv.com/y4m_MsuovEAe5E8M6FUXxYTRi0oG938NjIJwEAslKUnsvjOv92UEZkLqoCBc1ilz7KIm3TBoTyojS7XiDi3Ufyf30TfrntdIP-PvmlIwNhM3c7MLSnxeKJGQxI9cUAuYUArm2mcEf8fM8wsc1cbPbcjMUu0ahTT6cnEdFzUytOccxbvhw15TfrVjRGW478dBeQcfM6DXN6WqKJ5C2dRZViO5Q?width=1917&height=1025&cropmode=none)
+
+In the "Configuration" section, disable the Write FIFO.
+
+There are some timing parameters you can (and will need to) configure, but these can be easily changed after the code is generated. Ignore them for now.
 
 ![Selecting a GPIO pin for Reset](https://ggd1dw.sn.files.1drv.com/y4mmhJeXEIogv2U9QuDhm1l3xCrw2Qe93ZWBEGXbsx4UqGFEVF6gWy3abrxitCtMqdeeEPuOC0PJnH4ISuw5fpGSI50WmNG8IONG7pp4JM5WBpI1-K4GVl_vMJuDs3J-yLL2Xxme_U8d84of4LvrdatYXbfWBnFpM4oNP7uA7efnPEgbj7Fp3ED3uz4w0KMDaOshsp9Du_oCWKaG2xFqjPHhw?width=1920&height=1028&cropmode=none)
 
