@@ -177,7 +177,7 @@ Go to the "Startup Scripts" tab.
 
 ![startup scripts tab](https://q9dthg.sn.files.1drv.com/y4mz-yrZDFCi7Dn4U1bTtNoTulfA7nMCqmrMFkYfGzpbBxOBFYW8J8KMPTRmgb9B7a-E64tJKLzk6WPgo2s0cd-p1nm8nMHRoZ6W7jR0ZEEAvFAHMRX7xwREjeO1L8Rigk9RTH1kJ0rypQFYN-jE6ZgwacQtjgwwOOK_7lbH_5OqUgSSk2UdKId-xSW1fK_xeoKD7fXll-iYCFadcGflGyGRA?width=836&height=568&cropmode=none)
 
-By default, the debugger script is initialized to FLASH the board and load the .elf to the processor, then break at main() after the program has started running, then will break again at each subsequent breakpoint the user has set.
+By default, the debugger script is initialized to FLASH the board and load the .elf to the processor, then hardware-set enable the debugger and break at main() after the program has started running (the debugger will then break again at each subsequent breakpoint the user has set).
 
 To run your program in real-time without any breakpoints, all you have to do is replace the breakpoint code with "quit". This script will FLASH the board, load the program, then quit out of the debugger.
 
