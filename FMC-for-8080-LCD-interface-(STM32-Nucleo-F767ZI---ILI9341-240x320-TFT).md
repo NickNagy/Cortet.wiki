@@ -26,7 +26,9 @@
 
 Setting up my STM32 board's FMC interface gave me quite a bit of trouble, and in my search for support on proper setup it became apparent that the interface is not widely understood, nor is it perfectly documented. Hopefully, this page will serve as a cohesive tutorial for setting up FMC for an 8080 LCD interface, using information I gathered from a wide array of sources.
 
-**Note:** for now, I will only be addressing how to write to the LCD (ie, how to display images). I will be ignoring how to read from the LCD (ie, how to use the touch-screen).
+**Note:** I will only be addressing how to write to the LCD (ie, how to display images). I will be ignoring how to read from the LCD (ie, how to use the touch-screen), as for my shield the touchscreen cannot be used in parallel with the FMC interface.
+
+This tutorial assumes that you are new to, or unfamiliar with STM32CubeMX, HAL libraries, the LCD 8080 interface, and/or the FMC interface. It does however assume that you are familiar with computer architecture, registers, timing, etc.
 
 ## Two faster tutorials (if all goes smoothly, that is)
 
