@@ -193,11 +193,19 @@ This is where we manually configure the timing parameters for the FMC. The field
 
 ![Timing FMC_Init func](https://had1dw.sn.files.1drv.com/y4mvqjrl20eLCyABe-4x6lV5HKouBMsiI00kxPZcYw1_XH6S15P6CZ179258OrKjFa4_BzMPQoBLe5E9XrND2yMFsss83dhPyEPs7tb_7psKXVhCcr7rkNzpk5wSomv1miJlmgHImAf0ibOTR3d9usDK70WFZbg85RZD_fH6tHpGN-C6Y4P2fAkg5A9wSeYeYqHfrnEbFkGMMXf6YIB7H16eQ?width=1292&height=378&cropmode=none)
 
+Each of these timings are expressed in terms of number of **HCLK **cycles.
+
 For our application, **BusTurnAroundDuration** can be zero, and **CLKDivision** and **DataLatency** are irrelevant. **TODO** description of each definition.
 
-The two most important fields here are **AddressSetupTime** and **DataSetupTime**.
+The two most important fields here are **AddressSetupTime** and **DataSetupTime**. The following is a diagram from the F76xx datasheet:
 
 ![Timing diagram STM32 FMC](https://ead1dw.sn.files.1drv.com/y4mbaTjMQhZF76XpYnYmODjvWQOoAz-PKCmZpr4RjEqMxxmOoDp1azi4V31xrJBX0CP1pAdtNUkeS6zm0SmSsdsLuyrtU08a06AMReQ9L8VN4qVRJkbxUCEBLtJgkyj3QXa-nQPePw_lGPfyBtNde5b84jmp66QtZBj1koc8BpWutqE9QdTcU5f2bu2W8HfKf9PKhDPu78P4g1gzbGUhAGVow?width=415&height=302&cropmode=none)
+
+The address setup time controls the number of HCLK cycles from the annunciation of the **RS** signal, to the falling edge of the **NWE** signal, where data is then set. Data _must_ be valid at the rising edge of **NWE**. The data setup time controls the number of HCLK cycles that **NWE** is low, _plus_ 1 HCLK cycle (presumably to ensure data remains valid until after **NWE** has returned high and not before).
+
+How are these values appropriately chosen? It depends on the frequency of HCLK and the timing constraints of your external memory interface.
+
+Here is a diagram and table of the timing characteristics for the ILI9341 and 8080 interfacing:
 
 ![Timing diagram ILI9341](https://eqd1dw.sn.files.1drv.com/y4m-bBjg0hPYkZwGXeAciMGm7rNyPUFnXyaX8bhMvsS2_PezMZroGTXoE7GMfuxkJgc8Kp3T6YllIz_V-0mv_NwdGvXbJghXI2odSBoQOTf3TD574C866eByQcgl5fuv9ggMNwSfV-NxRMIGqD2caDFtPZUa5Sjt1aGuX5fLYY4o7hErc9TBVZvVHFGTiEEkx0hvwIR2UjNcXz-v9mVpWnMVg?width=910&height=892&cropmode=none)
 
