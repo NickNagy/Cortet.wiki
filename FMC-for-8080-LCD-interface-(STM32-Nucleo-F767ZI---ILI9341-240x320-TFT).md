@@ -182,7 +182,7 @@ Between these comments are where CubeMX expects the user to add their own code. 
 
 This is maybe the most tedious portion of configuration, as it requires gathering data from your devices and doing some calculations. 
 
-**My best advice: don't overthink this section too hard in the beginning.** It is crucial for optimizing performance, but while you're just trying to get everything up and running, as long as your values aren't too small then whatever you choose should run fine.
+**My best advice: don't overthink this section too hard in the beginning.** It is crucial for optimizing performance, but while you're just trying to get everything up and running, as long as your values aren't too small then whatever you choose should run fine (it may be safest to leave them at their default MAX values).
 
 In your main.c file, there is an **MX_FMC_Init()** function:
 
