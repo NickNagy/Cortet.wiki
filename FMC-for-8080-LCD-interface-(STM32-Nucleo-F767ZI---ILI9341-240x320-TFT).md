@@ -11,7 +11,7 @@
         * [The easy part: how to make FMC send commands and data](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-easy-part-how-to-make-fmc-send-commands-and-data)
 * **Tutorial**
     * [Configuring the FMC in STM32CubeMX](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#configuring-the-fmc-in-stm32cubemx)
-        * [Pinout & Configuration]()
+        * [Pinout & Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#pinout--configuration)
         * [Clock Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#clock-configuration)
         * [Project Manager](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#project-manager)
     * [Wiring the Nucleo to the LCD Display](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#wiring-the-nucleo-to-the-lcd-display)
