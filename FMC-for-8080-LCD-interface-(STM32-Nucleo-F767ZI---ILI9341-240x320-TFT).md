@@ -125,9 +125,19 @@ There are some timing parameters you can (and will need to) configure, but these
 
 ![Selecting a GPIO pin for Reset](https://ggd1dw.sn.files.1drv.com/y4mmhJeXEIogv2U9QuDhm1l3xCrw2Qe93ZWBEGXbsx4UqGFEVF6gWy3abrxitCtMqdeeEPuOC0PJnH4ISuw5fpGSI50WmNG8IONG7pp4JM5WBpI1-K4GVl_vMJuDs3J-yLL2Xxme_U8d84of4LvrdatYXbfWBnFpM4oNP7uA7efnPEgbj7Fp3ED3uz4w0KMDaOshsp9Du_oCWKaG2xFqjPHhw?width=1920&height=1028&cropmode=none)
 
+In the right panel is the pinout-view. Selecting and configuring the FMC will have automatically generated almost every signal you will need to its own pin. However, you will also need to manually select a pin for your LCD's RESET signal. I use PD2.
+
+**NOTE**: double-check which pins are accessible on your board, especially with Nucleo boards. CubeMX may automatically put a signal on a pin that exists on the processor but is not connected to an I/O port on your actual physical board. You can manually reset signals as needed to other pins. Refer to your board's datasheet and your processor's datasheet to check which pins are available for which signals.
+
+Click on which pin you want to configure, and a pop-up menu will appear with the list of configurations available to that pin. For the RESET signal, select "GPIO Output".
+
 ![Entering a user label](https://gad1dw.sn.files.1drv.com/y4mkSOvmrtQZcjV628oot2xnVzN79Hre5Nklm1UWmuSOcWIujIjCy_evOftuJE3pbVcr5BYQkOySWXwj1LT6hz0MpP-rCgPdvy2KU81sFIdYPOP9N5wt5SoJomGrSudSIaT_dxHuDVj0tP-6yit8UBLGh5wdRAs05eLdRIvh3dl4HDU1VXupUGyqky1yiPkuDBdSDi-af_MBKoWn2H4C2I_AQ?width=1920&height=1027&cropmode=none)
 
+You can then right-click the pin and select "Enter User Label" and write a friendly, recognizable name for the pin. This will generate new macro definitions for the pin and port when you generate your code.
+
 ![User label entered](https://gqd1dw.sn.files.1drv.com/y4mdJIV1kB4H6RDSCMXcTec-al7r7nJwbQnwi2DvjEcdVXmSMOfF5xfr3Ob_TszmEAANziDZx6j7vuL6PFeB0zs8aSp_DTpTadHBpEUuP7q2LxXwxn-WMim9ACPOs7sP74Dvk73w6858kc7_QB6MPEnT-fU9EB9rgm0xEeL6N0R5to7EBjlvzNJWEoFPBHNZeAhv2APYv7Bd_Xu22HOg3-A2w?width=1920&height=1028&cropmode=none)
+
+Next, **TODO: clock configuration picture is wrong!**
 
 ![Clock configuration](https://hwcq7a.sn.files.1drv.com/y4m45rV08oN9e3TJID4BUtmYfq3iqoHTVkgRhl9Cr6n7yAsPb4xQtJKo8R_JgXCh-iihFQnr10j_55-Vk9EZi6BQfWPfYWeNA8PFGN6XGr4oFVik_1hIJzt2DbJztVq3oCK6gSqxNKn7rlRAvPk2lxDrBbRvvsvPdIQFfjPl_mGkSP7qOXPT7L8yqYEJxBX7uYmHQen-G1xag2yL_7GJxgo1A?width=1920&height=1028&cropmode=none)
 
