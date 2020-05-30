@@ -171,7 +171,9 @@ You've likely also noticed in your "main.c" file some comments like so:
 
 Between these comments are where CubeMX expects the user to add their own code. If at a later time you want to change a configuration in CubeMX, you would need to click "Generate Code" again to refresh the project. The code inside of these USER CODE BEGIN/END spaces would be left un-touched, but everything else would get changed as defined by CubeMX's programming. This can be rather constrictive, especially if you decide you want to make changes to non-user functions - your changes would be over-written the next time you clicked "Generate Code". If you made any personal changes to the HAL libraries, those would also get erased upon refresh.
 
-My personal approach is to generate the code in STM32CubeMX the first time around, so that I have a main.c template ready to go. After that, any time I need to make a configuration change, I do so by editing the code directly. With most of the configuration code already written for me the first time around, finding the lines I need to change is pretty straightforward, and this way I don't risk losing personal code by constantly re-generating the project.
+**My personal approach is to generate the code in STM32CubeMX the first time around, so that I have a main.c template ready to go. After that, any time I need to make a configuration change, I do so by editing the code directly.** With most of the configuration code already written for me the first time around, finding the lines I need to change is pretty straightforward, and this way I don't risk losing personal code by constantly re-generating the project.
+
+**In short, STM32CubeMX and HAL are great for setting up projects to start, but don't lean on either too heavily, and be ready to look for errors.**
 
 ## Wiring the Nucleo to the LCD display
 
