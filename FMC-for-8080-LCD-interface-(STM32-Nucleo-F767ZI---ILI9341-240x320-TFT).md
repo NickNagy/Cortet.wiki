@@ -97,6 +97,20 @@ I use A18, so my setup is:
 
 ## Configuring the FMC in STM32CubeMX
 
+![Initializing FMC interface in CubeMX](https://eacq7a.sn.files.1drv.com/y4mcsDkThWgafMbC4-GMzf018mQ-nD9JQ7ilKe9UuENEpsmVUGk8fxVbf6FPR23Fm2eMJtHuUdm9ewzHU6WWcR_lLV8KAg-1a7lcyKOmlsDKn2-AqUOxMumXmPKfoSFAqHcR4aPNqJjKkOYeotFNsR96O8_iTi-0Fsfc_jQnX_pzbqahRig63wMQ16ELPU3bGoBiXDViNy6M_hCXiJ8fGeCDQ?width=1920&height=1027&cropmode=none)
+
+![Disabling the FIFO](https://hgcq7a.sn.files.1drv.com/y4m_MsuovEAe5E8M6FUXxYTRi0oG938NjIJwEAslKUnsvjOv92UEZkLqoCBc1ilz7KIm3TBoTyojS7XiDi3Ufyf30TfrntdIP-PvmlIwNhM3c7MLSnxeKJGQxI9cUAuYUArm2mcEf8fM8wsc1cbPbcjMUu0ahTT6cnEdFzUytOccxbvhw15TfrVjRGW478dBeQcfM6DXN6WqKJ5C2dRZViO5Q?width=1917&height=1025&cropmode=none)
+
+![Selecting a GPIO pin for Reset](https://ggd1dw.sn.files.1drv.com/y4mmhJeXEIogv2U9QuDhm1l3xCrw2Qe93ZWBEGXbsx4UqGFEVF6gWy3abrxitCtMqdeeEPuOC0PJnH4ISuw5fpGSI50WmNG8IONG7pp4JM5WBpI1-K4GVl_vMJuDs3J-yLL2Xxme_U8d84of4LvrdatYXbfWBnFpM4oNP7uA7efnPEgbj7Fp3ED3uz4w0KMDaOshsp9Du_oCWKaG2xFqjPHhw?width=1920&height=1028&cropmode=none)
+
+![Entering a user label](https://gad1dw.sn.files.1drv.com/y4mkSOvmrtQZcjV628oot2xnVzN79Hre5Nklm1UWmuSOcWIujIjCy_evOftuJE3pbVcr5BYQkOySWXwj1LT6hz0MpP-rCgPdvy2KU81sFIdYPOP9N5wt5SoJomGrSudSIaT_dxHuDVj0tP-6yit8UBLGh5wdRAs05eLdRIvh3dl4HDU1VXupUGyqky1yiPkuDBdSDi-af_MBKoWn2H4C2I_AQ?width=1920&height=1027&cropmode=none)
+
+![User label entered](https://gqd1dw.sn.files.1drv.com/y4mdJIV1kB4H6RDSCMXcTec-al7r7nJwbQnwi2DvjEcdVXmSMOfF5xfr3Ob_TszmEAANziDZx6j7vuL6PFeB0zs8aSp_DTpTadHBpEUuP7q2LxXwxn-WMim9ACPOs7sP74Dvk73w6858kc7_QB6MPEnT-fU9EB9rgm0xEeL6N0R5to7EBjlvzNJWEoFPBHNZeAhv2APYv7Bd_Xu22HOg3-A2w?width=1920&height=1028&cropmode=none)
+
+![Clock configuration](https://hwcq7a.sn.files.1drv.com/y4m45rV08oN9e3TJID4BUtmYfq3iqoHTVkgRhl9Cr6n7yAsPb4xQtJKo8R_JgXCh-iihFQnr10j_55-Vk9EZi6BQfWPfYWeNA8PFGN6XGr4oFVik_1hIJzt2DbJztVq3oCK6gSqxNKn7rlRAvPk2lxDrBbRvvsvPdIQFfjPl_mGkSP7qOXPT7L8yqYEJxBX7uYmHQen-G1xag2yL_7GJxgo1A?width=1920&height=1028&cropmode=none)
+
+![Project manager](https://eqcq7a.sn.files.1drv.com/y4mSazV-D4fRX7cjvb_9J9b9m-4SrOJcJtOg6u9KY60_Z0pVAmc1EWtHKeggXF2igZhq4yeDpX65yMKr0F341p-wEVB1WggjC7X7yFnar1MDtU8LFp4H6P8g5DHOrziLzRhomR5VpbR9iZsfA-WBIRdvcSL9_Y3jS9qvw2KQuhL73xi3tX2Qaj3c3JMG4H7rBU_OeAUD0ygU7oBrbvs_UZTgA?width=1920&height=1028&cropmode=none)
+
 **WARNING:** The way CubeMX generates code/projects can give you some trouble if you're not cautious.
 
 ## Wiring the Nucleo to the LCD display
