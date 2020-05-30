@@ -15,6 +15,7 @@
         * [Clock Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#clock-configuration)
         * [Project Manager](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#project-manager)
     * [Wiring the Nucleo to the LCD Display](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#wiring-the-nucleo-to-the-lcd-display)
+    * [CubeMX code: style, HAL libraries, and warnings](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#cubemx-code-style-hal-libraries-and-warnings)
     * [Timing Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#timing-configuration)
     * [Running a program in Atollic TrueSTUDIO](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#running-a-program-in-atollic-truestudio)
 * **Debugging**
