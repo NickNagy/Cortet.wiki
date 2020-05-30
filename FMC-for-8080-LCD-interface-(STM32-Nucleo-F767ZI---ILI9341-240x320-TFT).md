@@ -179,9 +179,23 @@ Between these comments are where CubeMX expects the user to add their own code. 
 
 ## Timing Configuration
 
+This is maybe the most tedious portion of configuration, as it requires gathering data from your devices and doing some calculations. 
+
+**My best advice: don't overthink this section too hard in the beginning.** It is crucial for optimizing performance, but while you're just trying to get everything up and running, as long as your values aren't too small then whatever you choose should run fine.
+
+In your main.c file, there is an **MX_FMC_Init()** function:
+
 ![FMC_Init func](https://gwd1dw.sn.files.1drv.com/y4meKThLR8BIT8j5aN3TQlfrgT0NNPqSuHsEJZjCpwsGm2IzobmgXcNjYfP_89H917gvSeE5uK-q7AsC7JJQ52UXC_g4JZAjhK4Iinbmk1Pqcft3yovcEm1B2rrhbHc28WsBgqZwUq5VaZZMULsw4nMxtLpeEwfWtXQn6uY9V1bE6y6O676yvycr8NA4Aunqlp4jlpQEHG7rxitfoCpREcoKw?width=1288&height=760&cropmode=none)
 
+This is where we manually configure the timing parameters for the FMC. The fields **FMC_NORSRAM_TimingTypeDef** struct will be passed to a function **FMC_NORSRAM_Timing_Init()** (defined in stm32f7xx_ll_fmc), and is used to bit-set the **FMC_BTR1** register:
+
+**TODO: image**
+
 ![Timing FMC_Init func](https://had1dw.sn.files.1drv.com/y4mvqjrl20eLCyABe-4x6lV5HKouBMsiI00kxPZcYw1_XH6S15P6CZ179258OrKjFa4_BzMPQoBLe5E9XrND2yMFsss83dhPyEPs7tb_7psKXVhCcr7rkNzpk5wSomv1miJlmgHImAf0ibOTR3d9usDK70WFZbg85RZD_fH6tHpGN-C6Y4P2fAkg5A9wSeYeYqHfrnEbFkGMMXf6YIB7H16eQ?width=1292&height=378&cropmode=none)
+
+For our application, **BusTurnAroundDuration** can be zero, and **CLKDivision** and **DataLatency** are irrelevant. **TODO** description of each definition.
+
+The two most important fields here are **AddressSetupTime** and **DataSetupTime**.
 
 ![Timing diagram STM32 FMC](https://ead1dw.sn.files.1drv.com/y4mbaTjMQhZF76XpYnYmODjvWQOoAz-PKCmZpr4RjEqMxxmOoDp1azi4V31xrJBX0CP1pAdtNUkeS6zm0SmSsdsLuyrtU08a06AMReQ9L8VN4qVRJkbxUCEBLtJgkyj3QXa-nQPePw_lGPfyBtNde5b84jmp66QtZBj1koc8BpWutqE9QdTcU5f2bu2W8HfKf9PKhDPu78P4g1gzbGUhAGVow?width=415&height=302&cropmode=none)
 
