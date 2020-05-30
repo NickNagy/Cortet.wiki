@@ -11,6 +11,11 @@
         * [The easy part: how to make FMC send commands and data](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#the-easy-part-how-to-make-fmc-send-commands-and-data)
 * **Tutorial**
     * [Configuring the FMC in STM32CubeMX](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#configuring-the-fmc-in-stm32cubemx)
+        * [Pinout & Configuration]()
+        * [Clock Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#clock-configuration)
+        * [Project Manager](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#project-manager)
+    * [Wiring the Nucleo to the LCD Display](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#wiring-the-nucleo-to-the-lcd-display)
+    * [Timing Configuration](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#timing-configuration)
 * **Debugging**
     * [Use a logic analyzer](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#use-a-logic-analyzer)
     * [Output SYSCLK on MCO2](https://github.com/NickNagy/Cortet/wiki/FMC-for-8080-LCD-interface-(STM32-Nucleo-F767ZI---ILI9341-240x320-TFT)#output-sysclk-on-mco2)
@@ -101,6 +106,8 @@ Open the images in separate tabs to view them at full resolution.
 
 Start by selecting a New Project in STM32CubeMX, and finding and selecting your STM32 processor and board. Again, mine is the Nucleo F767ZI.
 
+### Pinout & Configuration
+
 You will be redirected to a page like this:
 
 ![Initializing FMC interface in CubeMX](https://eacq7a.sn.files.1drv.com/y4mcsDkThWgafMbC4-GMzf018mQ-nD9JQ7ilKe9UuENEpsmVUGk8fxVbf6FPR23Fm2eMJtHuUdm9ewzHU6WWcR_lLV8KAg-1a7lcyKOmlsDKn2-AqUOxMumXmPKfoSFAqHcR4aPNqJjKkOYeotFNsR96O8_iTi-0Fsfc_jQnX_pzbqahRig63wMQ16ELPU3bGoBiXDViNy6M_hCXiJ8fGeCDQ?width=1920&height=1027&cropmode=none)
@@ -137,9 +144,13 @@ You can then right-click the pin and select "Enter User Label" and write a frien
 
 ![User label entered](https://gqd1dw.sn.files.1drv.com/y4mdJIV1kB4H6RDSCMXcTec-al7r7nJwbQnwi2DvjEcdVXmSMOfF5xfr3Ob_TszmEAANziDZx6j7vuL6PFeB0zs8aSp_DTpTadHBpEUuP7q2LxXwxn-WMim9ACPOs7sP74Dvk73w6858kc7_QB6MPEnT-fU9EB9rgm0xEeL6N0R5to7EBjlvzNJWEoFPBHNZeAhv2APYv7Bd_Xu22HOg3-A2w?width=1920&height=1028&cropmode=none)
 
+### Clock Configuration
+
 Next, **TODO: clock configuration picture is wrong!**
 
 ![Clock configuration](https://hwcq7a.sn.files.1drv.com/y4m45rV08oN9e3TJID4BUtmYfq3iqoHTVkgRhl9Cr6n7yAsPb4xQtJKo8R_JgXCh-iihFQnr10j_55-Vk9EZi6BQfWPfYWeNA8PFGN6XGr4oFVik_1hIJzt2DbJztVq3oCK6gSqxNKn7rlRAvPk2lxDrBbRvvsvPdIQFfjPl_mGkSP7qOXPT7L8yqYEJxBX7uYmHQen-G1xag2yL_7GJxgo1A?width=1920&height=1028&cropmode=none)
+
+### Project Manager
 
 ![Project manager](https://eqcq7a.sn.files.1drv.com/y4mSazV-D4fRX7cjvb_9J9b9m-4SrOJcJtOg6u9KY60_Z0pVAmc1EWtHKeggXF2igZhq4yeDpX65yMKr0F341p-wEVB1WggjC7X7yFnar1MDtU8LFp4H6P8g5DHOrziLzRhomR5VpbR9iZsfA-WBIRdvcSL9_Y3jS9qvw2KQuhL73xi3tX2Qaj3c3JMG4H7rBU_OeAUD0ygU7oBrbvs_UZTgA?width=1920&height=1028&cropmode=none)
 
