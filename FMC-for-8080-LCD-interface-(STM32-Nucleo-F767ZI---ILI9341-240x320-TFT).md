@@ -179,6 +179,14 @@ Between these comments are where CubeMX expects the user to add their own code. 
 
 ## Timing Configuration
 
+![FMC_Init func](https://gwd1dw.sn.files.1drv.com/y4meKThLR8BIT8j5aN3TQlfrgT0NNPqSuHsEJZjCpwsGm2IzobmgXcNjYfP_89H917gvSeE5uK-q7AsC7JJQ52UXC_g4JZAjhK4Iinbmk1Pqcft3yovcEm1B2rrhbHc28WsBgqZwUq5VaZZMULsw4nMxtLpeEwfWtXQn6uY9V1bE6y6O676yvycr8NA4Aunqlp4jlpQEHG7rxitfoCpREcoKw?width=1288&height=760&cropmode=none)
+
+![Timing FMC_Init func](https://had1dw.sn.files.1drv.com/y4mvqjrl20eLCyABe-4x6lV5HKouBMsiI00kxPZcYw1_XH6S15P6CZ179258OrKjFa4_BzMPQoBLe5E9XrND2yMFsss83dhPyEPs7tb_7psKXVhCcr7rkNzpk5wSomv1miJlmgHImAf0ibOTR3d9usDK70WFZbg85RZD_fH6tHpGN-C6Y4P2fAkg5A9wSeYeYqHfrnEbFkGMMXf6YIB7H16eQ?width=1292&height=378&cropmode=none)
+
+![Timing diagram STM32 FMC](https://ead1dw.sn.files.1drv.com/y4mbaTjMQhZF76XpYnYmODjvWQOoAz-PKCmZpr4RjEqMxxmOoDp1azi4V31xrJBX0CP1pAdtNUkeS6zm0SmSsdsLuyrtU08a06AMReQ9L8VN4qVRJkbxUCEBLtJgkyj3QXa-nQPePw_lGPfyBtNde5b84jmp66QtZBj1koc8BpWutqE9QdTcU5f2bu2W8HfKf9PKhDPu78P4g1gzbGUhAGVow?width=415&height=302&cropmode=none)
+
+![Timing diagram ILI9341](https://eqd1dw.sn.files.1drv.com/y4m-bBjg0hPYkZwGXeAciMGm7rNyPUFnXyaX8bhMvsS2_PezMZroGTXoE7GMfuxkJgc8Kp3T6YllIz_V-0mv_NwdGvXbJghXI2odSBoQOTf3TD574C866eByQcgl5fuv9ggMNwSfV-NxRMIGqD2caDFtPZUa5Sjt1aGuX5fLYY4o7hErc9TBVZvVHFGTiEEkx0hvwIR2UjNcXz-v9mVpWnMVg?width=910&height=892&cropmode=none)
+
 ## The ILI9341 Library
 
 ## Running a program in Atollic TrueSTUDIO
