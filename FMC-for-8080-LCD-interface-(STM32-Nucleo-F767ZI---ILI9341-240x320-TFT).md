@@ -222,15 +222,15 @@ Where DATAST must satisfy:
 
 $$DATAST = (((tACC + tAS) + (tsu(Data_NE) + tv(A_NE)))/tHCLK) - ADDSET - 4$$
 
-Below is a table of symbol definitions, plus their constraints given from the ILI9341 datasheet.
+Below is a table of symbol definitions, plus their constraints given from the ILI9341 datasheet. For read timings, I use the ID versions instead of the FM (FM stands for "frame memory", I am not sure what ID actually stands for but it should define the register timings. We are not concerned with memory access times, especially for a write-only application).
 
 | Symbol | Description | Min Value | Max Value |
 | --- | --- | --- | --- |
 | tHCLK | HCLK period (for 168MHz, this is ~5.95ns) | NA | NA |
 | tCYC | TFT write cycle time | 66ns | None |
-| tCYC(READ) | TFT read cycle time | 450ns | None |
+| tCYC(READ) | TFT read cycle time | 160ns | None |
 | tWRLW | TFT write signal low pulse width | 15ns | None |
-| tACC | TFT data access time | None | 340ns |
+| tACC | TFT data access time | None | 40ns |
 | tAS | TFT address setup time | 0ns | None |
 | tsu(Data_NE) | NE1 low to data valid time | tHCLK - 1 (source) | None |
 | tv(A_NE) | NE1 low to address valid time | None | 0.5ns |
