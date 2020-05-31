@@ -230,7 +230,10 @@ Below is a table of symbol definitions, plus their constraints given from the IL
 | tCYC | TFT write cycle time | 66ns | None |
 | tCYC(READ) | TFT read cycle time | 450ns | None |
 | tWRLW | TFT write signal low pulse width | 15ns | None |
-| tACC | | | |
+| tACC | TFT data access time | | |
+| tAS | TFT address setup time | 0ns | None |
+| tsu(Data_NE) | NE1 low to data valid time | | |
+| tv(A_NE) | NE1 low to address valid time | | |
 
 Given that the equations are expressed as left side and right side equivalent, whereas the ILI9341 lists Min and Max values, this can be a little confusing at first glance. Using intuition on the first two equations helps to understand how they should be applied.
 
@@ -243,6 +246,8 @@ The first two equations can therefore be more easily interpreted as:
 $$(ADDSET + (DATAST + 1))*tHCLK >= 66ns$$
 
 $$DATAST*tHCLK >= 15ns$$
+
+The third equation, I find far less intuitive.
 
 ## The ILI9341 Library
 
