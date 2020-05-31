@@ -247,17 +247,27 @@ The first two equations can therefore be more easily interpreted as:
 
 **DATAST*tHCLK >= 15ns**
 
-The third equation, I find far less intuitive. Given half of the symbols are provided in terms of their upper limit and half by their lower limit, I decided to redefine the relationship as a range:
+**Note:** fractions / decimals in these equations should be rounded _up_, rather than using integer division. (Alternatively, if using integer division, greater-than-or-equal-to relationships should be revised to greater-than).
 
-**(40 + tHCLK - 1 + 0.5)/tHCLK >= DATAST + ADDSET + 4 >= (tHCLK - 1)/tHCLK**
+The third equation, I find far less intuitive, especially since there were no upper bounds for LCD timings in the first two equations. But continuing the trend of ensuring that DATAST and ADDSET span the given time constraints of the LCD, I evaluated Equation 3 in a worst-case scenario. In other words, I assumed DATAST must _at least_ equal the right side of the equation even at the LCD's upper bounds. The re-written equation below is just plugging in maximum values of parameters wherever given:
+
+**DATAST >= (40 + tHCLK - 1 + 0.5)/tHCLK - ADDSET - 4**
 
 Using our 168MHz frequency, the three equations give us the following information:
 
-**(ADDSET + DATAST + 1) >= 11**
+**(ADDSET + DATAST + 1) >= 12**
 
-**DATAST >= 2**
+**DATAST >= 3**
 
-**7 >= DATAST + ADDSET + 4 >= 0**
+**DATAST >= 4 - ADDSET**
+
+Equation 3 essentially "collapses" into Equation 1. Then we have:
+
+**(ADDSET + DATAST + 1) >= 12**
+
+**DATAST >= 3**
+
+Because I like symmetry, the values I use are **ADDSET = 6** and **DATAST = 5**.
 
 ## The ILI9341 Library
 
