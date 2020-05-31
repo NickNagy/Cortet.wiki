@@ -249,7 +249,9 @@ The first two equations can therefore be more easily interpreted as:
 
 **Note:** fractions / decimals in these equations should be rounded _up_, rather than using integer division. (Alternatively, if using integer division, greater-than-or-equal-to relationships should be revised to greater-than).
 
-The third equation, I find far less intuitive, especially since there were no upper bounds for LCD timings in the first two equations. But continuing the trend of ensuring that DATAST and ADDSET span the given time constraints of the LCD, I evaluated Equation 3 in a worst-case scenario. In other words, I assumed DATAST must _at least_ equal the right side of the equation even at the LCD's upper bounds. The re-written equation below is just plugging in maximum values of parameters wherever given:
+The third equation, I find far less intuitive, especially since there were no upper bounds for LCD timings in the first two equations. But continuing the trend of ensuring that DATAST and ADDSET span the given time constraints of the LCD, I evaluated Equation 3 in a worst-case scenario. In other words, I assumed DATAST must _at least_ equal the right side of the equation even at the LCD's upper bounds. I'm not even sure how significant this relationship is for a write-only interface (plus, as you'll see soon, the relationship is already satisfied in Equations 1 and 2). 
+
+The re-written equation below is just plugging in maximum values of parameters wherever given:
 
 **DATAST >= (40 + tHCLK - 1 + 0.5)/tHCLK - ADDSET - 4**
 
