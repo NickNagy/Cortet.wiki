@@ -236,9 +236,13 @@ Given that the equations are expressed as left side and right side equivalent, w
 
 The LCD has a minimum valid WRITE time and a minimum valid READ time -- since we are only writing to the LCD, tCYC(READ) actually becomes irrelevant here. A complete "write" from the FMC interface involves setting the address and setting the data, the time frames of which are defined by ADDSET and DATAST respectively. So, logically, the total time frame of ADDSET + DATAST (+ 1 HCLK cycle) needs to span at least 66ns to be valid. And of course, this time frame depends on the HCLK frequency: if the frequency of HCLK is increased, the period of time an HCLK cycle spans is decreased, and therefore ADDSET + DATAST must be increased.
 
-Similarly, evaluating equation 2: as we'd observed in the FMC timing diagram, (DATAST) corresponds to the period of time during which **NWE** is set low. 
+Similarly, evaluating equation 2: as we'd observed in the FMC timing diagram, DATAST corresponds to the period of time during which **NWE** is set low. So the time spanned by DATAST should meet the constraints of the LCD's low write pulse width.
 
-**Note:** the AN2790 uses NOR Flash configuration for timings. One of the 
+The first two equations can therefore be more easily interpreted as:
+
+$$(ADDSET + (DATAST + 1))*tHCLK >= 66ns$$
+
+$$DATAST*tHCLK >= 15ns$$
 
 ## The ILI9341 Library
 
