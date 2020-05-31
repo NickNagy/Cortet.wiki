@@ -184,7 +184,7 @@ Between these comments are where CubeMX expects the user to add their own code. 
 
 This is maybe the most tedious portion of configuration, as it requires gathering data from your devices and doing some calculations. 
 
-**My best advice: don't overthink this section too hard in the beginning.** It is crucial for optimizing performance, but while you're just trying to get everything up and running, as long as your values aren't too small then whatever you choose should run fine (it may be safest to leave them at their default MAX values).
+**My advice: don't overthink this section too hard.** The equations provided are helpful for optimizing performance, but while you're just trying to get everything up and running, as long as your values aren't too small then whatever you choose should run fine (it may be safest to leave them at their default MAX values).
 
 In your main.c file, there is an **MX_FMC_Init()** function:
 
@@ -211,6 +211,34 @@ How are these values appropriately chosen? It depends on the frequency of HCLK a
 Here is a diagram and table of the timing characteristics for the ILI9341 and 8080 interfacing:
 
 ![Timing diagram ILI9341](https://eqd1dw.sn.files.1drv.com/y4m-bBjg0hPYkZwGXeAciMGm7rNyPUFnXyaX8bhMvsS2_PezMZroGTXoE7GMfuxkJgc8Kp3T6YllIz_V-0mv_NwdGvXbJghXI2odSBoQOTf3TD574C866eByQcgl5fuv9ggMNwSfV-NxRMIGqD2caDFtPZUa5Sjt1aGuX5fLYY4o7hErc9TBVZvVHFGTiEEkx0hvwIR2UjNcXz-v9mVpWnMVg?width=910&height=892&cropmode=none)
+
+[STM32's Application Note 2790 (TFT LCD Interfacing with FSMC)](https://www.st.com/resource/en/application_note/cd00201397-tft-lcd-interfacing-with-the-highdensity-stm32f10xxx-fsmc-stmicroelectronics.pdf) has a section on calculating timings on page 14. **The AN2790 uses NOR Flash configuration for timings instead of NOR SRAM** -- I have slightly modified the equations below to account for the discrepancies.
+
+$$((ADDSET) + (DATAST+1))*tHCLK = max(tCYC, tCYC(READ))$$
+
+$$DATAST*tHCLK = tWRLW$$
+
+Where DATAST must satisfy:
+
+$$DATAST = (((tACC + tAS) + (tsu(Data_NE) + tv(A_NE)))/tHCLK) - ADDSET - 4$$
+
+Below is a table of symbol definitions, plus their constraints given from the ILI9341 datasheet.
+
+| Symbol | Description | Min Value | Max Value |
+| --- | --- | --- | --- |
+| tHCLK | HCLK period (for 168MHz, this is ~5.95ns) | NA | NA |
+| tCYC | TFT write cycle time | 66ns | None |
+| tCYC(READ) | TFT read cycle time | 450ns | None |
+| tWRLW | TFT write signal low pulse width | 15ns | None |
+| tACC | | | |
+
+Given that the equations are expressed as left side and right side equivalent, whereas the ILI9341 lists Min and Max values, this can be a little confusing at first glance. Using intuition on the first two equations helps to understand how they should be applied.
+
+The LCD has a minimum valid WRITE time and a minimum valid READ time -- since we are only writing to the LCD, tCYC(READ) actually becomes irrelevant here. A complete "write" from the FMC interface involves setting the address and setting the data, the time frames of which are defined by ADDSET and DATAST respectively. So, logically, the total time frame of ADDSET + DATAST (+ 1 HCLK cycle) needs to span at least 66ns to be valid. And of course, this time frame depends on the HCLK frequency: if the frequency of HCLK is increased, the period of time an HCLK cycle spans is decreased, and therefore ADDSET + DATAST must be increased.
+
+Similarly, evaluating equation 2: as we'd observed in the FMC timing diagram, (DATAST) corresponds to the period of time during which **NWE** is set low. 
+
+**Note:** the AN2790 uses NOR Flash configuration for timings. One of the 
 
 ## The ILI9341 Library
 
