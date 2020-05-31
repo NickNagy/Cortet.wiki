@@ -232,8 +232,8 @@ Below is a table of symbol definitions, plus their constraints given from the IL
 | tWRLW | TFT write signal low pulse width | 15ns | None |
 | tACC | TFT data access time | None | 340ns |
 | tAS | TFT address setup time | 0ns | None |
-| tsu(Data_NE) | NE1 low to data valid time | | |
-| tv(A_NE) | NE1 low to address valid time | | |
+| tsu(Data_NE) | NE1 low to data valid time | tHCLK - 1 (source) | None |
+| tv(A_NE) | NE1 low to address valid time | None | 0.5ns |
 
 Given that the equations are expressed as left side and right side equivalent, whereas the ILI9341 lists Min and Max values, this can be a little confusing at first glance. Using intuition on the first two equations helps to understand how they should be applied.
 
