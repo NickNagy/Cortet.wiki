@@ -214,15 +214,15 @@ Here is a diagram and table of the timing characteristics for the ILI9341 and 80
 
 [STM32's Application Note 2790 (TFT LCD Interfacing with FSMC)](https://www.st.com/resource/en/application_note/cd00201397-tft-lcd-interfacing-with-the-highdensity-stm32f10xxx-fsmc-stmicroelectronics.pdf) has a section on calculating timings on page 14. **The AN2790 uses NOR Flash configuration for timings instead of NOR SRAM** -- I have slightly modified the equations below to account for the discrepancies.
 
-$$((ADDSET) + (DATAST+1))*tHCLK = max(tCYC, tCYC(READ))$$
+**((ADDSET) + (DATAST+1))*tHCLK = max(tCYC, tCYC(READ))**
 
-$$DATAST*tHCLK = tWRLW$$
+**DATAST*tHCLK = tWRLW**
 
 Where DATAST must satisfy:
 
-$$DATAST = (((tACC + tAS) + (tsu(Data_NE) + tv(A_NE)))/tHCLK) - ADDSET - 4$$
+**DATAST = (((tACC + tAS) + (tsu(Data_NE) + tv(A_NE)))/tHCLK) - ADDSET - 4**
 
-Below is a table of symbol definitions, plus their constraints given from the ILI9341 datasheet. For read timings, I use the ID versions instead of the FM (FM stands for "frame memory", I am not sure what ID actually stands for but it should define the register timings. We are not concerned with memory access times, especially for a write-only application).
+Below is a table of symbol definitions, plus their constraints given from the ILI9341 datasheet. For read timings, I use the ID versions instead of the FM (FM stands for "frame memory", I am not sure what ID actually stands for but it should correspond to the register read timings. We are not concerned with memory access times, especially for a write-only application).
 
 | Symbol | Description | Min Value | Max Value |
 | --- | --- | --- | --- |
@@ -243,11 +243,21 @@ Similarly, evaluating equation 2: as we'd observed in the FMC timing diagram, DA
 
 The first two equations can therefore be more easily interpreted as:
 
-$$(ADDSET + (DATAST + 1))*tHCLK >= 66ns$$
+**(ADDSET + (DATAST + 1))*tHCLK >= 66ns**
 
-$$DATAST*tHCLK >= 15ns$$
+**DATAST*tHCLK >= 15ns**
 
-The third equation, I find far less intuitive.
+The third equation, I find far less intuitive. Given half of the symbols are provided in terms of their upper limit and half by their lower limit, I decided to redefine the relationship as a range:
+
+**(40 + tHCLK - 1 + 0.5)/tHCLK >= DATAST + ADDSET + 4 >= (tHCLK - 1)/tHCLK**
+
+Using our 168MHz frequency, the three equations give us the following information:
+
+**(ADDSET + DATAST + 1) >= 11**
+
+**DATAST >= 2**
+
+**7 >= DATAST + ADDSET + 4 >= 0**
 
 ## The ILI9341 Library
 
