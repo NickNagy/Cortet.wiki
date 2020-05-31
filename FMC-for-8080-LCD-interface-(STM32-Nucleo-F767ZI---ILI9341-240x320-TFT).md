@@ -182,9 +182,7 @@ Between these comments are where CubeMX expects the user to add their own code. 
 
 ## Timing Configuration
 
-This is maybe the most tedious portion of configuration, as it requires gathering data from your devices and doing some calculations. 
-
-**My advice: don't overthink this section too hard.** The equations provided are helpful for optimizing performance, but while you're just trying to get everything up and running, as long as your values aren't too small then whatever you choose should run fine (it may be safest to leave them at their default MAX values).
+This is maybe the most tedious portion of configuration, as it requires gathering data from your devices and doing some calculations.
 
 In your main.c file, there is an **MX_FMC_Init()** function:
 
@@ -196,11 +194,17 @@ This is where we manually configure the timing parameters for the FMC. The field
 
 ![Timing FMC_Init func](https://had1dw.sn.files.1drv.com/y4mvqjrl20eLCyABe-4x6lV5HKouBMsiI00kxPZcYw1_XH6S15P6CZ179258OrKjFa4_BzMPQoBLe5E9XrND2yMFsss83dhPyEPs7tb_7psKXVhCcr7rkNzpk5wSomv1miJlmgHImAf0ibOTR3d9usDK70WFZbg85RZD_fH6tHpGN-C6Y4P2fAkg5A9wSeYeYqHfrnEbFkGMMXf6YIB7H16eQ?width=1292&height=378&cropmode=none)
 
-Each of these timings are expressed in terms of number of **HCLK **cycles.
+Each of these timings are expressed in terms of number of **HCLK** cycles.
 
 For our application, **BusTurnAroundDuration** can be zero, and **CLKDivision** and **DataLatency** are irrelevant. **TODO** description of each definition.
 
-The two most important fields here are **AddressSetupTime** and **DataSetupTime**. The following is a diagram from the F76xx datasheet:
+The two most important fields here are **AddressSetupTime** and **DataSetupTime**. 
+
+**If you're lazy**, and you're using all the same equipment and configurations I'm using, you can just set **AddressSetupTime = 6** and **DataSetupTime = 5** and you should be good to move to the next section. **If you aren't using the same LCD I'm using but still want to get everything running before trying to optimize the system**, set **AddressSetupTime** and **DataSetupTime** to their maximum values to be safe.
+
+The following is a diagram from the F76xx datasheet:
+
+**TODO:** change this picture to have AddressHoldTime commented as to set to zero.
 
 ![Timing diagram STM32 FMC](https://ead1dw.sn.files.1drv.com/y4mbaTjMQhZF76XpYnYmODjvWQOoAz-PKCmZpr4RjEqMxxmOoDp1azi4V31xrJBX0CP1pAdtNUkeS6zm0SmSsdsLuyrtU08a06AMReQ9L8VN4qVRJkbxUCEBLtJgkyj3QXa-nQPePw_lGPfyBtNde5b84jmp66QtZBj1koc8BpWutqE9QdTcU5f2bu2W8HfKf9PKhDPu78P4g1gzbGUhAGVow?width=415&height=302&cropmode=none)
 
@@ -214,7 +218,7 @@ Here is a diagram and table of the timing characteristics for the ILI9341 and 80
 
 [STM32's Application Note 2790 (TFT LCD Interfacing with FSMC)](https://www.st.com/resource/en/application_note/cd00201397-tft-lcd-interfacing-with-the-highdensity-stm32f10xxx-fsmc-stmicroelectronics.pdf) has a section on calculating timings on page 14. **The AN2790 uses NOR Flash configuration for timings instead of NOR SRAM** -- I have slightly modified the equations below to account for the discrepancies.
 
-**((ADDSET) + (DATAST+1))*tHCLK = max(tCYC, tCYC(READ))**
+**((ADDSET) + (DATAST+1))tHCLK = max(tCYC, tCYC(READ))**
 
 **DATAST*tHCLK = tWRLW**
 
@@ -243,7 +247,7 @@ Similarly, evaluating equation 2: as we'd observed in the FMC timing diagram, DA
 
 The first two equations can therefore be more easily interpreted as:
 
-**(ADDSET + (DATAST + 1))*tHCLK >= 66ns**
+**(ADDSET + (DATAST + 1))tHCLK >= 66ns**
 
 **DATAST*tHCLK >= 15ns**
 
